@@ -4,8 +4,8 @@ aiogram-i18n[runtime]
 environs~=15.1
 marshmallow~=4.3
 redis
-sqlalchemy[asyncio]
+sqlalchemy[asyncio]==2.1.9
 asyncpg
 fastapi
-alembic
+alembic==1.20.1
 uvicorn
