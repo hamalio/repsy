@@ -3,6 +3,7 @@ import classNames from "classnames"
 import { useNavigate, useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import BackButton from "@/components/BackButton/BackButton"
+import PageTitle from "@/components/PageTitle/PageTitle"
 import TopicMark from "@/components/TopicMark/TopicMark"
 import NotFound from "@/pages/NotFound/NotFound"
 import { ARTICLES } from "@/constants/articles"
@@ -39,7 +40,7 @@ function TopicPage() {
     <main className="topic-page">
       <header className="topic-page__header">
         <TopicMark topic={ARTICLES} className="topic-page__mark" />
-        <h1 className="topic-page__title">{ARTICLES.title}</h1>
+        <PageTitle className="topic-page__title">{ARTICLES.title}</PageTitle>
       </header>
 
       <div className="topic-page__blocks">

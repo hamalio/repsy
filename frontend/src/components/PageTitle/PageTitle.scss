@@ -1,0 +1,7 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.page-title {
+  font-family: $font-display;
+  font-weight: $font-weight-bold;
+  letter-spacing: -0.5px;
+}

@@ -1,5 +1,6 @@
 import "./WelcomePage.scss"
 import Logo from "@/assets/images/logo.svg?react"
+import PageTitle from "@/components/PageTitle/PageTitle"
 
 function WelcomePage() {
   return (
@@ -9,7 +10,7 @@ function WelcomePage() {
         repsy
       </p>
 
-      <h1 className="welcome-page__title">Щоб не забувати вивчене</h1>
+      <PageTitle className="welcome-page__title">Щоб не забувати вивчене</PageTitle>
       <p className="welcome-page__text">
         Короткі підходи й нагадування в потрібний час.
       </p>

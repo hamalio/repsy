@@ -3,7 +3,7 @@ from config import load_config
 from fastapi import APIRouter, FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
-from infrastructure.api.routers import users
+from infrastructure.api.routers import admin, users
 
 def setup_logging():
     logging.basicConfig(
@@ -39,6 +39,7 @@ app.add_middleware(
 api_router = APIRouter(prefix="/api")
 
 api_router.include_router(users.router, prefix="")
+api_router.include_router(admin.router)
 
 # Add API router to main app
 app.include_router(api_router)

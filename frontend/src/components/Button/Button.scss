@@ -11,6 +11,10 @@
 
   transition: transform 0.08s ease, opacity 0.08s ease;
 
+  &:disabled {
+    opacity: 0.6;
+  }
+
   &--primary {
     padding: 15px 20px;
     background-color: $ink;

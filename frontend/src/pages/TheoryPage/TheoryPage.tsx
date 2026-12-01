@@ -2,6 +2,7 @@ import "./TheoryPage.scss"
 import { useNavigate, useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import BackButton from "@/components/BackButton/BackButton"
+import PageTitle from "@/components/PageTitle/PageTitle"
 import TopicMark from "@/components/TopicMark/TopicMark"
 import NotFound from "@/pages/NotFound/NotFound"
 import { ARTICLES } from "@/constants/articles"
@@ -30,7 +31,7 @@ function TheoryPage() {
           <TopicMark topic={ARTICLES} className="theory-page__mark" />
           {t("pages.theory.label")}
         </p>
-        <h1 className="theory-page__title">{ARTICLES.title}</h1>
+        <PageTitle className="theory-page__title">{ARTICLES.title}</PageTitle>
         <p className="theory-page__intro">{theory.intro}</p>
       </header>
 

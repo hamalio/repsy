@@ -1,8 +1,13 @@
 from infrastructure.database.repo.base import BaseRepo
+from infrastructure.database.repo.topics import TopicsRepo
 from infrastructure.database.repo.users import UsersRepo
 
 class RequestsRepo(BaseRepo):
     @property
     def users(self) -> UsersRepo:
         return UsersRepo(self.session)
+
+    @property
+    def topics(self) -> TopicsRepo:
+        return TopicsRepo(self.session)
     

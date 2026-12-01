@@ -1,0 +1,55 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.admin-topic-create {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+
+  &__title {
+    margin-bottom: 18px;
+  }
+
+  &__field {
+    margin-bottom: 18px;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+  }
+
+  &__kinds {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__kind {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $bg-surface;
+    color: $text-secondary;
+    font: inherit;
+    cursor: pointer;
+
+    &--active {
+      border-color: $accent;
+      color: $text-primary;
+    }
+  }
+
+  &__error {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: $danger;
+  }
+
+  &__actions {
+    text-align: center;
+  }
+}

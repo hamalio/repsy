@@ -1,5 +1,6 @@
 import "./LanguageSelection.scss"
 import LoadingSpinner from "@/components/LoadingSpinner/LoadingSpinner"
+import PageTitle from "@/components/PageTitle/PageTitle"
 import { useLanguagesQuery } from "@/hooks/useLanguagesQuery"
 import { useSetLanguageMutation } from "@/hooks/useSetLanguageMutation"
 import { getTelegramUserData } from "@/utils/telegram"
@@ -18,7 +19,7 @@ const LanguageSelection = () => {
 
     return (
         <div className="language-selection">
-            <h1 className="language-selection__title">Оберіть мову</h1>
+            <PageTitle>Оберіть мову</PageTitle>
             <p className="language-selection__subtitle">Choose a language</p>
 
             <div className="language-selection__list">

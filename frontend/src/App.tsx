@@ -5,6 +5,8 @@ import Home from "@/pages/Home/Home"
 import TopicPage from "@/pages/TopicPage/TopicPage"
 import TheoryPage from "@/pages/TheoryPage/TheoryPage"
 import WelcomePage from "@/pages/WelcomePage/WelcomePage"
+import AdminPage from "@/pages/admin/AdminPage/AdminPage"
+import AdminTopicCreatePage from "@/pages/admin/AdminTopicCreatePage/AdminTopicCreatePage"
 import LoadingSpinner from "@/components/LoadingSpinner/LoadingSpinner"
 import LanguageSelection from "@/components/LanguageSelection/LanguageSelection"
 import { useState } from "react"
@@ -44,6 +46,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/topics/:slug" element={<TopicPage />} />
         <Route path="/topics/:slug/theory" element={<TheoryPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin/topics/new" element={<AdminTopicCreatePage />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

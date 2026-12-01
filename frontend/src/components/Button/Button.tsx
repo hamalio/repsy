@@ -5,14 +5,16 @@ import "./Button.scss"
 interface ButtonProps {
     children: ReactNode
     variant?: "primary" | "link"
+    disabled?: boolean
     onClick?: () => void
 }
 
-const Button = ({ children, variant = "primary", onClick }: ButtonProps) => {
+const Button = ({ children, variant = "primary", disabled, onClick }: ButtonProps) => {
     return (
         <button
             type="button"
             className={classNames("button", `button--${variant}`)}
+            disabled={disabled}
             onClick={onClick}
         >
             {children}

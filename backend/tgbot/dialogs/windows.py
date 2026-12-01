@@ -21,6 +21,12 @@ def main_menu():
             id="web_app",
             url=Format("{web_app_url}")
         ),
+        WebApp(
+            text=I18nFormat("dialog-admin"),
+            id="admin",
+            url=Format("{admin_url}"),
+            when="is_admin",
+        ),
         state=MainMenu.main_menu,
         getter=get_main_menu_data
     )

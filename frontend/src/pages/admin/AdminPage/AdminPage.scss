@@ -1,0 +1,65 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.admin-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+
+  &__title {
+    margin-bottom: 28px;
+  }
+
+  &__topics {
+    margin-top: 12px;
+    border-top: 1px solid $border-color;
+  }
+
+  &__topic {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__position {
+    font-family: $font-display;
+    font-size: 13px;
+    color: $text-muted;
+  }
+
+  &__mark {
+    min-width: 56px;
+    font-family: $font-display;
+    font-weight: $font-weight-black;
+    color: $accent;
+  }
+
+  &__topic-title {
+    font-weight: $font-weight-semibold;
+  }
+
+  &__meta {
+    margin-top: 2px;
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  &__empty,
+  &__error {
+    margin-top: 12px;
+    font-size: 15px;
+    color: $text-secondary;
+  }
+
+  &__error {
+    color: $danger;
+  }
+
+  &__actions {
+    margin-top: 28px;
+    text-align: center;
+  }
+}
