@@ -1,0 +1,26 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.admin-default-options {
+  width: 100%;
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+
+  &__title {
+    margin-bottom: 18px;
+  }
+
+  &__field {
+    margin-bottom: 18px;
+  }
+
+  &__error {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: $danger;
+  }
+
+  &__actions {
+    text-align: center;
+  }
+}

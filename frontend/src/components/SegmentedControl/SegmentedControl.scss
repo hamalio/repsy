@@ -1,0 +1,44 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.segmented-control {
+  &__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+  }
+
+  &__options {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__option {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $bg-surface;
+    color: $text-secondary;
+    font: inherit;
+    cursor: pointer;
+
+    &--active {
+      border-color: $accent;
+      color: $text-primary;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  &__hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: $text-muted;
+  }
+}

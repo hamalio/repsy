@@ -1,0 +1,68 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.admin-topic {
+  width: 100%;
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+
+  &__title {
+    margin-bottom: 28px;
+  }
+
+  &__section {
+    margin-bottom: 28px;
+  }
+
+  &__options {
+    margin-top: 12px;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__add {
+    margin-top: 12px;
+    border: none;
+    background: none;
+    color: $accent;
+    font: inherit;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+  }
+
+  &__questions {
+    margin-top: 12px;
+    border-top: 1px solid $border-color;
+  }
+
+  &__question {
+    padding: 14px 0;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__answer {
+    font-weight: $font-weight-semibold;
+    color: $accent;
+  }
+
+  &__meta {
+    margin-top: 2px;
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  &__empty,
+  &__error {
+    margin-top: 12px;
+    font-size: 15px;
+    color: $text-secondary;
+  }
+
+  &__error {
+    color: $danger;
+  }
+
+  &__actions {
+    margin-top: 28px;
+    text-align: center;
+  }
+}

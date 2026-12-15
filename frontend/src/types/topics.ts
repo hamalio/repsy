@@ -21,14 +21,12 @@ export type AdminTopic = {
   slug: string
   position: number
   mark: string
-  test_kind: QuestionKind
   title: string | null // null = no title in the admin's language
 }
 
 export type TopicCreate = {
   slug: string
   mark: string
-  test_kind: QuestionKind
   titles: Record<string, string> // language code -> title
 }
 

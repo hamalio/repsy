@@ -40,13 +40,14 @@ class OptionSet(Base):
     option_set_id: Mapped[int_pk]
 
 
-class NamedOptionSet(Base):
-    __tablename__ = "named_option_sets"
+class TopicDefaultOptionSet(Base):
+    __tablename__ = "topic_default_option_sets"
 
-    option_set_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("option_sets.option_set_id", ondelete="CASCADE"),
+    topic_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("topics.topic_id", ondelete="CASCADE"),
         primary_key=True, autoincrement=False)
-    slug: Mapped[str] = mapped_column(String(64), unique=True)
+    option_set_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("option_sets.option_set_id"))
 
 
 class Option(Base, TableNameMixin):

@@ -10,6 +10,13 @@ const common = {
       lastFailed: "Минулий підхід не зараховано",
     },
   },
+  optionsEditor: {
+    add: "+ Додати варіант",
+  },
+  sentenceField: {
+    noBlank: "Додайте пропуск: кнопка ___ або підкреслення",
+    tooManyBlanks: "Пропусків може бути не більше {{max}}",
+  },
 }
 
 export default common

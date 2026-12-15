@@ -30,15 +30,17 @@ function AdminPage() {
     return (
       <ul className="admin-page__topics">
         {topics.map((topic) => (
-          <li key={topic.topic_id} className="admin-page__topic">
+          <li
+            key={topic.topic_id}
+            className="admin-page__topic"
+            onClick={() => navigate(`/admin/topics/${topic.topic_id}`)}
+          >
             <span className="admin-page__position">{String(topic.position).padStart(2, "0")}</span>
             <span className="admin-page__mark">{topic.mark}</span>
 
             <div>
               <p className="admin-page__topic-title">{topic.title ?? topic.slug}</p>
-              <p className="admin-page__meta">
-                {topic.slug} · {t(`pages.admin.testKinds.${topic.test_kind}`)}
-              </p>
+              <p className="admin-page__meta">{topic.slug}</p>
             </div>
           </li>
         ))}
@@ -56,7 +58,7 @@ function AdminPage() {
       </section>
 
       <div className="admin-page__actions">
-        <Button onClick={() => navigate("/admin/topics/new")}>
+        <Button variant="accent" onClick={() => navigate("/admin/topics/new")}>
           {t("pages.admin.newTopic")}
         </Button>
       </div>

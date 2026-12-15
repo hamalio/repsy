@@ -2,7 +2,7 @@ from typing import Annotated, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from infrastructure.database.models import QuestionKind
+from infrastructure.database.models import QuestionKind, QuestionPurpose
 
 
 class UserMeResponse(BaseModel):
@@ -31,7 +31,6 @@ class TopicCreate(BaseModel):
 
     slug: str = Field(max_length=64, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
     mark: str = Field(min_length=1, max_length=8)
-    test_kind: QuestionKind
     titles: dict[str, Annotated[str, Field(min_length=1, max_length=64)]]
 
 
@@ -40,5 +39,41 @@ class TopicResponse(BaseModel):
     slug: str
     position: int
     mark: str
-    test_kind: QuestionKind
     title: Optional[str] = None
+
+
+OptionList = Annotated[
+    list[Annotated[str, Field(min_length=1, max_length=64)]],
+    Field(min_length=2, max_length=8),
+]
+
+
+class OptionResponse(BaseModel):
+    option_id: int
+    content: str
+
+
+class OptionSetCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    options: OptionList
+
+
+class ChoiceQuestionCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    purpose: QuestionPurpose
+    template: str = Field(max_length=150)
+    explanation: str = Field(max_length=100)
+    correct_option_id: Optional[int] = None
+    options: Optional[OptionList] = None
+    correct_index: Optional[int] = Field(default=None, ge=0)
+
+    
+class QuestionResponse(BaseModel):
+    question_id: int
+    kind: QuestionKind
+    purpose: QuestionPurpose
+    template: str
+    explanation: str
+    answer: Optional[str] = None  # correct option of a choice question

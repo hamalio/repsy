@@ -15,10 +15,9 @@
     opacity: 0.6;
   }
 
-  &--primary {
+  &--primary,
+  &--accent {
     padding: 15px 20px;
-    background-color: $ink;
-    color: $accent;
     border-radius: $radius-sm;
 
     font-family: $font-display;
@@ -28,6 +27,16 @@
     &:active {
       transform: scale(0.98);
     }
+  }
+
+  &--primary {
+    background-color: $ink;
+    color: $accent;
+  }
+
+  &--accent {
+    background-color: $accent;
+    color: $ink;
   }
 
   // Secondary action: just words, so the card has one button, not two

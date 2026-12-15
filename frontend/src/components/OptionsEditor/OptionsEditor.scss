@@ -1,0 +1,52 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.options-editor {
+  &__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+  }
+
+  &__option {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  &__input {
+    flex: 1;
+  }
+
+  &__icon {
+    width: 48px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $bg-surface;
+    color: $text-muted;
+    font: inherit;
+    cursor: pointer;
+
+    &--active {
+      border-color: $accent;
+      color: $accent;
+    }
+  }
+
+  &__hint {
+    display: block;
+    font-size: 13px;
+    color: $text-muted;
+  }
+
+  &__add {
+    margin-top: 10px;
+    border: none;
+    background: none;
+    color: $accent;
+    font: inherit;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+  }
+}

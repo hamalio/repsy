@@ -7,6 +7,9 @@ import TheoryPage from "@/pages/TheoryPage/TheoryPage"
 import WelcomePage from "@/pages/WelcomePage/WelcomePage"
 import AdminPage from "@/pages/admin/AdminPage/AdminPage"
 import AdminTopicCreatePage from "@/pages/admin/AdminTopicCreatePage/AdminTopicCreatePage"
+import AdminTopicPage from "@/pages/admin/AdminTopicPage/AdminTopicPage"
+import AdminQuestionCreatePage from "@/pages/admin/AdminQuestionCreatePage/AdminQuestionCreatePage"
+import AdminDefaultOptionsCreatePage from "@/pages/admin/AdminDefaultOptionsCreatePage/AdminDefaultOptionsCreatePage"
 import LoadingSpinner from "@/components/LoadingSpinner/LoadingSpinner"
 import LanguageSelection from "@/components/LanguageSelection/LanguageSelection"
 import { useState } from "react"
@@ -48,6 +51,9 @@ function App() {
         <Route path="/topics/:slug/theory" element={<TheoryPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/admin/topics/new" element={<AdminTopicCreatePage />} />
+        <Route path="/admin/topics/:topicId" element={<AdminTopicPage />} />
+        <Route path="/admin/topics/:topicId/questions/new" element={<AdminQuestionCreatePage />} />
+        <Route path="/admin/topics/:topicId/default-options/new" element={<AdminDefaultOptionsCreatePage />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

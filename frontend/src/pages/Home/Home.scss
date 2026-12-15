@@ -7,7 +7,7 @@
 
   width: 100%;
   min-width: 0; // grid item: never grow wider than the screen
-  max-width: 520px;
+  max-width: $page-max-width;
   margin: 0 auto;
   padding: 20px 16px 40px;
 

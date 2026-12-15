@@ -2,7 +2,6 @@ from sqlalchemy import ForeignKey, Integer, Numeric, String, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base, TableNameMixin, int_pk
-from .enums import QuestionKind, str_enum
 
 
 class Topic(Base, TableNameMixin):
@@ -10,8 +9,6 @@ class Topic(Base, TableNameMixin):
     slug: Mapped[str] = mapped_column(String(64), unique=True)
     position: Mapped[int] = mapped_column(Integer)
     mark: Mapped[str] = mapped_column(String(8))
-    test_kind: Mapped[QuestionKind] = mapped_column(
-        str_enum(QuestionKind, "test_kind"), server_default=QuestionKind.INPUT.value)
 
 
 class TopicTranslation(Base):

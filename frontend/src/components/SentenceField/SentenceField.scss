@@ -1,0 +1,53 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.sentence-field {
+  &__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+  }
+
+  &__row {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__input {
+    flex: 1;
+  }
+
+  &__insert {
+    padding: 0 14px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $bg-surface;
+    color: $accent;
+    font: inherit;
+    font-weight: $font-weight-bold;
+    cursor: pointer;
+  }
+
+  &__hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: $text-muted;
+  }
+
+  &__preview,
+  &__error {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  &__blank {
+    font-weight: $font-weight-semibold;
+    color: $accent;
+  }
+
+  &__error {
+    color: $danger;
+  }
+}

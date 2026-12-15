@@ -4,7 +4,7 @@ import "./Button.scss"
 
 interface ButtonProps {
     children: ReactNode
-    variant?: "primary" | "link"
+    variant?: "primary" | "accent" | "link"
     disabled?: boolean
     onClick?: () => void
 }

@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 
-from infrastructure.database.models import QuestionKind, Topic, TopicTranslation
+from infrastructure.database.models import Topic, TopicTranslation
 from infrastructure.database.repo.base import BaseRepo
 
 
@@ -19,6 +19,11 @@ class TopicsRepo(BaseRepo):
         result = await self.session.execute(stmt)
         return result.all()
 
+    async def get_topic_by_id(self, topic_id: int):
+        stmt = select(Topic).where(Topic.topic_id == topic_id)
+        result = await self.session.execute(stmt)
+        return result.scalar_one_or_none()
+
     async def get_topic_by_slug(self, slug: str):
         stmt = select(Topic).where(Topic.slug == slug)
         result = await self.session.execute(stmt)
@@ -28,7 +33,6 @@ class TopicsRepo(BaseRepo):
         self,
         slug: str,
         mark: str,
-        test_kind: QuestionKind,
         language_ids: dict[str, int],
         titles: dict[str, str],
     ):
@@ -42,7 +46,6 @@ class TopicsRepo(BaseRepo):
                 slug=slug,
                 position=next_position,
                 mark=mark,
-                test_kind=test_kind,
             ).returning(Topic)
         )
         result = await self.session.execute(insert_stmt)

@@ -1,6 +1,5 @@
 import "./AdminTopicCreatePage.scss"
 import axios from "axios"
-import classNames from "classnames"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
@@ -11,10 +10,7 @@ import PageTitle from "@/components/PageTitle/PageTitle"
 import TextField from "@/components/TextField/TextField"
 import { useCreateTopicMutation } from "@/hooks/useCreateTopicMutation"
 import { useLanguagesQuery } from "@/hooks/useLanguagesQuery"
-import { QuestionKind } from "@/types/topics"
 import { getTelegramUserData } from "@/utils/telegram"
-
-const TEST_KINDS: QuestionKind[] = ["input", "choice"]
 
 function AdminTopicCreatePage() {
   const navigate = useNavigate()
@@ -25,7 +21,6 @@ function AdminTopicCreatePage() {
 
   const [slug, setSlug] = useState("")
   const [mark, setMark] = useState("")
-  const [testKind, setTestKind] = useState<QuestionKind>("input")
   const [titles, setTitles] = useState<Record<string, string>>({})
 
   if (isLoading) {
@@ -43,7 +38,7 @@ function AdminTopicCreatePage() {
 
   const handleSubmit = () => {
     createTopic(
-      { slug, mark, test_kind: testKind, titles },
+      { slug, mark, titles },
       { onSuccess: () => navigate("/admin") },
     )
   }
@@ -71,24 +66,6 @@ function AdminTopicCreatePage() {
         onChange={(value) => { reset(); setMark(value) }}
       />
 
-      <div className="admin-topic-create__field">
-        <span className="admin-topic-create__label">{t("pages.admin.testKind")}</span>
-        <div className="admin-topic-create__kinds">
-          {TEST_KINDS.map((kind) => (
-            <button
-              key={kind}
-              type="button"
-              className={classNames("admin-topic-create__kind", {
-                "admin-topic-create__kind--active": kind === testKind,
-              })}
-              onClick={() => { reset(); setTestKind(kind) }}
-            >
-              {t(`pages.admin.testKinds.${kind}`)}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {languages?.map((language) => (
         <TextField
           key={language.code}
@@ -103,7 +80,7 @@ function AdminTopicCreatePage() {
       {error && <p className="admin-topic-create__error">{getErrorText()}</p>}
 
       <div className="admin-topic-create__actions">
-        <Button disabled={isPending} onClick={handleSubmit}>
+        <Button variant="accent" disabled={isPending} onClick={handleSubmit}>
           {t("pages.admin.create")}
         </Button>
       </div>
