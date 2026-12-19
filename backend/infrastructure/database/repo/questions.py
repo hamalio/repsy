@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 
 from infrastructure.database.models import (
@@ -14,13 +14,26 @@ from infrastructure.database.repo.base import BaseRepo
 
 
 class QuestionsRepo(BaseRepo):
-    async def get_questions(self, topic_id: int):
+    async def get_choice_questions(self, topic_id: int, purpose: QuestionPurpose):
         stmt = (
             select(Question, Option.content)
-            .outerjoin(ChoiceAnswer, ChoiceAnswer.question_id == Question.question_id)
-            .outerjoin(Option, Option.option_id == ChoiceAnswer.correct_option_id)
-            .where(Question.topic_id == topic_id)
+            .join(ChoiceAnswer, ChoiceAnswer.question_id == Question.question_id)
+            .join(Option, Option.option_id == ChoiceAnswer.correct_option_id)
+            .where(
+                Question.topic_id == topic_id,
+                Question.purpose == purpose,
+                Question.kind == QuestionKind.CHOICE,
+            )
             .order_by(Question.question_id)
+        )
+        result = await self.session.execute(stmt)
+        return result.all()
+
+    async def get_question_counts(self, topic_id: int):
+        stmt = (
+            select(Question.purpose, Question.kind, func.count())
+            .where(Question.topic_id == topic_id)
+            .group_by(Question.purpose, Question.kind)
         )
         result = await self.session.execute(stmt)
         return result.all()

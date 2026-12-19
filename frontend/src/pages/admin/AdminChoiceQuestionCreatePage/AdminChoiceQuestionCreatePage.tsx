@@ -1,4 +1,4 @@
-import "./AdminQuestionCreatePage.scss"
+import "./AdminChoiceQuestionCreatePage.scss"
 import axios from "axios"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
@@ -11,25 +11,23 @@ import PageTitle from "@/components/PageTitle/PageTitle"
 import SegmentedControl from "@/components/SegmentedControl/SegmentedControl"
 import SentenceField from "@/components/SentenceField/SentenceField"
 import TextField from "@/components/TextField/TextField"
-import { useAdminQuestionsQuery } from "@/hooks/useAdminQuestionsQuery"
+import NotFound from "@/pages/NotFound/NotFound"
+import { isQuestionPurpose } from "@/constants/questions"
 import { useCreateChoiceQuestionMutation } from "@/hooks/useCreateChoiceQuestionMutation"
 import { useDefaultOptionsQuery } from "@/hooks/useDefaultOptionsQuery"
-import { QuestionPurpose } from "@/types/questions"
 import { getTelegramUserData } from "@/utils/telegram"
 import { toTemplate } from "@/utils/template"
 
-const PURPOSES: QuestionPurpose[] = ["practice", "test"]
-
-function AdminQuestionCreatePage() {
+function AdminChoiceQuestionCreatePage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
-  const topicId = Number(useParams().topicId)
+  const params = useParams()
+  const topicId = Number(params.topicId)
+  const { purpose } = params
   const { initData } = getTelegramUserData()
-  const { data: questions, isLoading: isQuestionsLoading } = useAdminQuestionsQuery(initData, topicId)
-  const { data: defaultOptions, isLoading: isOptionsLoading } = useDefaultOptionsQuery(initData, topicId)
+  const { data: defaultOptions, isLoading } = useDefaultOptionsQuery(initData, topicId)
   const { mutate: createQuestion, isPending, error, reset } = useCreateChoiceQuestionMutation(initData, topicId)
 
-  const [purpose, setPurpose] = useState<QuestionPurpose>("practice")
   // with ___ in place of the blank; turned into [[1]] when sent
   const [sentence, setSentence] = useState("")
   const [explanation, setExplanation] = useState("")
@@ -39,14 +37,16 @@ function AdminQuestionCreatePage() {
   const [options, setOptions] = useState(["", ""])
   const [correctIndex, setCorrectIndex] = useState(0)
 
-  if (isQuestionsLoading || isOptionsLoading) {
+  if (!isQuestionPurpose(purpose)) {
+    return <NotFound />
+  }
+
+  if (isLoading) {
     return <LoadingSpinner />
   }
 
-  const testQuestions = questions?.filter((question) => question.purpose === "test") ?? []
-  const isTestAllowed = testQuestions.every((question) => question.kind === "choice")
   const hasDefaultSet = !!defaultOptions?.length
-  const topicPath = `/admin/topics/${topicId}`
+  const listPath = `/admin/topics/${topicId}/${purpose}/choice`
   const answer = hasDefaultSet
     ? defaultOptions.find((option) => String(option.option_id) === correctOptionId)?.content
     : options[correctIndex]
@@ -67,7 +67,7 @@ function AdminQuestionCreatePage() {
       hasDefaultSet
         ? { ...question, correct_option_id: Number(correctOptionId) }
         : { ...question, options, correct_index: correctIndex },
-      { onSuccess: () => navigate(topicPath) },
+      { onSuccess: () => navigate(listPath) },
     )
   }
 
@@ -75,7 +75,7 @@ function AdminQuestionCreatePage() {
     if (hasDefaultSet) {
       return (
         <SegmentedControl
-          className="admin-question-create__field"
+          className="admin-choice-question-create__field"
           label={t("pages.admin.options")}
           options={defaultOptions.map((option) => ({ value: String(option.option_id), label: option.content }))}
           value={correctOptionId}
@@ -87,7 +87,7 @@ function AdminQuestionCreatePage() {
 
     return (
       <OptionsEditor
-        className="admin-question-create__field"
+        className="admin-choice-question-create__field"
         label={t("pages.admin.options")}
         options={options}
         correctIndex={correctIndex}
@@ -99,24 +99,14 @@ function AdminQuestionCreatePage() {
   }
 
   return (
-    <main className="admin-question-create">
-      <PageTitle size={24} className="admin-question-create__title">{t("pages.admin.newQuestion")}</PageTitle>
-
-      <SegmentedControl
-        className="admin-question-create__field"
-        label={t("pages.admin.purpose")}
-        options={PURPOSES.map((value) => ({
-          value,
-          label: t(`pages.admin.purposes.${value}`),
-          disabled: value === "test" && !isTestAllowed,
-        }))}
-        value={purpose}
-        hint={isTestAllowed ? undefined : t("pages.admin.testIsInput")}
-        onChange={(value) => { reset(); setPurpose(value) }}
-      />
+    <main className="admin-choice-question-create">
+      <p className="admin-choice-question-create__group">
+        {t(`pages.admin.purposes.${purpose}`)} · {t("pages.admin.kinds.choice")}
+      </p>
+      <PageTitle size={24} className="admin-choice-question-create__title">{t("pages.admin.newQuestion")}</PageTitle>
 
       <SentenceField
-        className="admin-question-create__field"
+        className="admin-choice-question-create__field"
         label={t("pages.admin.template")}
         value={sentence}
         maxBlanks={1}
@@ -130,7 +120,7 @@ function AdminQuestionCreatePage() {
       {renderOptions()}
 
       <TextField
-        className="admin-question-create__field"
+        className="admin-choice-question-create__field"
         label={t("pages.admin.explanation")}
         value={explanation}
         placeholder="Перед голосним звуком — an."
@@ -138,17 +128,17 @@ function AdminQuestionCreatePage() {
         onChange={(value) => { reset(); setExplanation(value) }}
       />
 
-      {error && <p className="admin-question-create__error">{getErrorText()}</p>}
+      {error && <p className="admin-choice-question-create__error">{getErrorText()}</p>}
 
-      <div className="admin-question-create__actions">
+      <div className="admin-choice-question-create__actions">
         <Button variant="accent" disabled={isPending} onClick={handleSubmit}>
           {t("pages.admin.create")}
         </Button>
       </div>
 
-      <BackButton onClick={() => navigate(topicPath)} />
+      <BackButton onClick={() => navigate(listPath)} />
     </main>
   )
 }
 
-export default AdminQuestionCreatePage
+export default AdminChoiceQuestionCreatePage

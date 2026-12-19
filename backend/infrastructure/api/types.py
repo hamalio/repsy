@@ -72,8 +72,12 @@ class ChoiceQuestionCreate(BaseModel):
     
 class QuestionResponse(BaseModel):
     question_id: int
-    kind: QuestionKind
-    purpose: QuestionPurpose
     template: str
     explanation: str
-    answer: Optional[str] = None  # correct option of a choice question
+    answer: str  # correct option of a choice question
+
+
+class QuestionCountResponse(BaseModel):
+    purpose: QuestionPurpose
+    kind: QuestionKind
+    count: int

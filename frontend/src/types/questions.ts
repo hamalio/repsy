@@ -4,11 +4,15 @@ export type QuestionPurpose = "practice" | "test"
 
 export type AdminQuestion = {
   question_id: number
-  kind: QuestionKind
-  purpose: QuestionPurpose
   template: string // sentence with [[n]] in place of blanks
   explanation: string
-  answer: string | null // correct option of a choice question
+  answer: string // correct option of a choice question
+}
+
+export type QuestionCount = {
+  purpose: QuestionPurpose
+  kind: QuestionKind
+  count: number
 }
 
 export type AdminOption = {

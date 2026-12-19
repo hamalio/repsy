@@ -1,0 +1,89 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.admin-choice-questions {
+  width: 100%;
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+
+  &__topic {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $accent;
+  }
+
+  &__title {
+    margin-bottom: 28px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  &__question {
+    display: flex;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    background-color: $bg-surface;
+  }
+
+  &__number {
+    font-family: $font-display;
+    font-size: 13px;
+    line-height: 1.6;
+    color: $text-muted;
+  }
+
+  &__sentence {
+    line-height: 1.6;
+  }
+
+  &__answer {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: rgba($accent, 0.15);
+    font-weight: $font-weight-semibold;
+    color: $accent;
+  }
+
+  &__explanation {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid $border-color;
+    font-size: 13px;
+    line-height: 1.4;
+    color: $text-secondary;
+  }
+
+  &__empty,
+  &__error {
+    margin-top: 12px;
+    padding: 24px 16px;
+    border: 1px dashed $border-color;
+    border-radius: $radius;
+    font-size: 15px;
+    text-align: center;
+    color: $text-muted;
+  }
+
+  &__error {
+    border-color: $danger;
+    color: $danger;
+  }
+
+  &__actions {
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  &__hint {
+    font-size: 13px;
+    color: $text-muted;
+  }
+}

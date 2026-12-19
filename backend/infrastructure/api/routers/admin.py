@@ -7,6 +7,7 @@ from infrastructure.api.types import (
     ChoiceQuestionCreate,
     OptionResponse,
     OptionSetCreate,
+    QuestionCountResponse,
     QuestionResponse,
     TopicCreate,
     TopicResponse,
@@ -73,8 +74,8 @@ async def create_topic(
     )
 
 
-@router.get("/topics/{topic_id}/questions", response_model=list[QuestionResponse])
-async def get_questions(
+@router.get("/topics/{topic_id}/questions/counts", response_model=list[QuestionCountResponse])
+async def get_question_counts(
     topic_id: int,
     repo: RepoDep,
     _: AdminUserIdDep,
@@ -85,13 +86,36 @@ async def get_questions(
             detail="Topic not found",
         )
 
-    rows = await repo.questions.get_questions(topic_id=topic_id)
+    rows = await repo.questions.get_question_counts(topic_id=topic_id)
+
+    return [
+        {
+            "purpose": purpose,
+            "kind": kind,
+            "count": count,
+        }
+        for purpose, kind, count in rows
+    ]
+
+
+@router.get("/topics/{topic_id}/questions/choice", response_model=list[QuestionResponse])
+async def get_choice_questions(
+    topic_id: int,
+    purpose: QuestionPurpose,
+    repo: RepoDep,
+    _: AdminUserIdDep,
+):
+    if await repo.topics.get_topic_by_id(topic_id=topic_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Topic not found",
+        )
+
+    rows = await repo.questions.get_choice_questions(topic_id=topic_id, purpose=purpose)
 
     return [
         {
             "question_id": question.question_id,
-            "kind": question.kind,
-            "purpose": question.purpose,
             "template": question.template,
             "explanation": question.explanation,
             "answer": answer,
@@ -167,8 +191,6 @@ async def create_choice_question(
 
     return {
         "question_id": question.question_id,
-        "kind": question.kind,
-        "purpose": question.purpose,
         "template": question.template,
         "explanation": question.explanation,
         "answer": answer,

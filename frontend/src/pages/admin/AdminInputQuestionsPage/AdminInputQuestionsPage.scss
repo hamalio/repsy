@@ -1,0 +1,18 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.admin-input-questions {
+  width: 100%;
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+
+  &__title {
+    margin-bottom: 28px;
+  }
+
+  &__hint {
+    font-size: 13px;
+    color: $text-muted;
+    text-align: center;
+  }
+}

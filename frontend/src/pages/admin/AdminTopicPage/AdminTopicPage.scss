@@ -4,10 +4,20 @@
   width: 100%;
   max-width: $page-max-width;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 28px 16px 40px;
 
-  &__title {
-    margin-bottom: 28px;
+  &__header {
+    margin-bottom: 32px;
+  }
+
+  &__mark {
+    display: block;
+    margin-bottom: 10px;
+    font-family: $font-display;
+    font-size: 40px;
+    font-weight: $font-weight-black;
+    line-height: 1;
+    color: $accent;
   }
 
   &__section {
@@ -15,54 +25,92 @@
   }
 
   &__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-top: 12px;
-    font-weight: $font-weight-semibold;
   }
 
-  &__add {
-    margin-top: 12px;
-    border: none;
-    background: none;
-    color: $accent;
-    font: inherit;
+  &__option {
+    padding: 8px 14px;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    background-color: $bg-surface;
     font-weight: $font-weight-semibold;
+
+    &--add {
+      border-style: dashed;
+      background: none;
+      color: $accent;
+      font: inherit;
+      font-weight: $font-weight-semibold;
+      cursor: pointer;
+    }
+  }
+
+  &__groups {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    padding: 14px 16px 16px;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    background-color: $bg-surface;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
     cursor: pointer;
+    transition: opacity 0.12s ease;
+
+    &:active {
+      opacity: 0.6;
+    }
   }
 
-  &__questions {
-    margin-top: 12px;
-    border-top: 1px solid $border-color;
+  &__group-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
   }
 
-  &__question {
-    padding: 14px 0;
-    border-bottom: 1px solid $border-color;
+  &__count {
+    font-family: $font-display;
+    font-size: 28px;
+    font-weight: $font-weight-black;
   }
 
-  &__answer {
-    font-weight: $font-weight-semibold;
+  &__group--empty &__count {
+    color: $text-muted;
+  }
+
+  &__arrow {
+    font-family: $font-display;
+    font-weight: $font-weight-bold;
     color: $accent;
   }
 
-  &__meta {
-    margin-top: 2px;
+  &__kind {
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+  }
+
+  &__hint {
+    margin-top: 8px;
     font-size: 13px;
-    color: $text-secondary;
+    color: $text-muted;
   }
 
-  &__empty,
   &__error {
-    margin-top: 12px;
+    margin-bottom: 28px;
     font-size: 15px;
-    color: $text-secondary;
-  }
-
-  &__error {
     color: $danger;
-  }
-
-  &__actions {
-    margin-top: 28px;
-    text-align: center;
   }
 }
