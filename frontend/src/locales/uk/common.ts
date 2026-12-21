@@ -10,6 +10,10 @@ const common = {
       lastFailed: "Минулий підхід не зараховано",
     },
   },
+  errorMessage: {
+    text: "Перевірте інтернет і спробуйте ще раз",
+    retry: "Спробувати ще",
+  },
   optionsEditor: {
     add: "+ Додати варіант",
   },

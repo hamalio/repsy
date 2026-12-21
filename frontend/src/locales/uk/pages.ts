@@ -2,6 +2,9 @@ const pages = {
   home: {
     greeting: "Привіт, {{name}}!",
     program: "Програма",
+    noTopics: "Тем ще немає",
+    noTopicsText: "Щойно вони з'являться, ви побачите їх тут",
+    loadTopicsError: "Не вдалося завантажити теми",
   },
   topic: {
     theory: {
@@ -17,6 +20,7 @@ const pages = {
       text: "10 повторень, пояснення в кінці",
     },
     soon: "скоро",
+    loadError: "Не вдалося завантажити тему",
   },
   theory: {
     label: "Теорія",

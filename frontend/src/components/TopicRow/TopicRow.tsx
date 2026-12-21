@@ -41,7 +41,7 @@ const TopicRow = ({ topic, status, onClick }: TopicRowProps) => {
             <TopicMark topic={topic} className="topic-row__mark" />
 
             <span className="topic-row__body">
-                <span className="topic-row__title">{topic.title}</span>
+                <span className="topic-row__title">{topic.title ?? topic.slug}</span>
                 <span className="topic-row__meta">{renderMeta()}</span>
             </span>
 

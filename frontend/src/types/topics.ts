@@ -7,11 +7,12 @@ export type TopicProgress = {
 }
 
 export type Topic = {
-  id: number
+  topic_id: number
   slug: string
-  title: string
   position: number
-  progress: TopicProgress | null // null = the user has not started the topic
+  mark: string
+  title: string | null // null = no title in the user's language
+  progress?: TopicProgress // missing = the user has not started the topic
 }
 
 export type QuestionKind = "choice" | "input"

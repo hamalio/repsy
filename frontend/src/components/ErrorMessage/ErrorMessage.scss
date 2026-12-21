@@ -1,27 +1,23 @@
 @use "@/assets/styles/variables.scss" as *;
 
 .error-message {
+  padding: 28px 24px;
   text-align: center;
-  padding: 36px 24px;
   background-color: $bg-surface;
-  border: 2px solid $danger;
+  border: 1px solid $border-color;
   border-radius: $radius;
 
-  &__icon {
-    font-size: 48px;
-  }
-
   &__title {
-    margin: 16px 0 8px;
     font-family: $font-display;
-    font-size: 20px;
-    font-weight: $font-weight-black;
-    color: $danger;
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+    line-height: 1.35;
   }
 
   &__text {
-    color: $text-secondary;
+    margin: 8px 0 20px;
     font-size: 15px;
     line-height: 1.5;
+    color: $text-secondary;
   }
 }

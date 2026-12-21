@@ -2,6 +2,9 @@ const pages = {
   home: {
     greeting: "Hi, {{name}}!",
     program: "Program",
+    noTopics: "No topics yet",
+    noTopicsText: "You'll see them here as soon as they're added",
+    loadTopicsError: "Could not load topics",
   },
   topic: {
     theory: {
@@ -17,6 +20,7 @@ const pages = {
       text: "10 questions, explanations at the end",
     },
     soon: "soon",
+    loadError: "Could not load the topic",
   },
   theory: {
     label: "Theory",

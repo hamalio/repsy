@@ -2,21 +2,57 @@ import "./Home.scss"
 import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import AppHeader from "@/components/AppHeader/AppHeader"
+import ErrorMessage from "@/components/ErrorMessage/ErrorMessage"
+import LoadingSpinner from "@/components/LoadingSpinner/LoadingSpinner"
 import TopicRow from "@/components/TopicRow/TopicRow"
 import SectionTitle from "@/components/SectionTitle/SectionTitle"
-import { ARTICLES } from "@/constants/articles"
 import { useCurrentUserQuery } from "@/hooks/useCurrentUserQuery"
+import { useTopicsQuery } from "@/hooks/useTopicsQuery"
 import { getTelegramUserData } from "@/utils/telegram"
-import { Topic } from "@/types/topics"
-
-// TODO: take the topics from the API
-const TOPICS: Topic[] = [ARTICLES]
 
 function Home() {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { initData } = getTelegramUserData()
   const { data: user } = useCurrentUserQuery(initData)
+  const { data: topics, isLoading, isError, refetch } = useTopicsQuery(initData)
+
+  const renderTopics = () => {
+    if (isLoading) {
+      return <LoadingSpinner />
+    }
+
+    if (isError) {
+      return (
+        <ErrorMessage
+          className="home__error"
+          title={t("pages.home.loadTopicsError")}
+          onRetry={() => refetch()}
+        />
+      )
+    }
+
+    if (!topics?.length) {
+      return (
+        <div className="home__empty">
+          <p className="home__empty-title">{t("pages.home.noTopics")}</p>
+          <p className="home__empty-text">{t("pages.home.noTopicsText")}</p>
+        </div>
+      )
+    }
+
+    return (
+      <div className="home__topics">
+        {topics.map((topic) => (
+          <TopicRow
+            key={topic.topic_id}
+            topic={topic}
+            onClick={() => navigate(`/topics/${topic.slug}`)}
+          />
+        ))}
+      </div>
+    )
+  }
 
   const renderContent = () => {
     const firstName = user?.full_name.split(" ")[0]
@@ -42,17 +78,8 @@ function Home() {
          {/*<WeekStrip now={now} /> */}
 
         <section>
-          <SectionTitle count={TOPICS.length}>{t("pages.home.program")}</SectionTitle>
-
-          <div className="home__topics">
-            {TOPICS.map((topic) => (
-              <TopicRow
-                key={topic.id}
-                topic={topic}
-                onClick={() => navigate(`/topics/${topic.slug}`)}
-              />
-            ))}
-          </div>
+          <SectionTitle count={topics?.length}>{t("pages.home.program")}</SectionTitle>
+          {renderTopics()}
         </section>
       </>
     )

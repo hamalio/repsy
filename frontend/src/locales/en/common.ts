@@ -10,6 +10,10 @@ const common = {
       lastFailed: "Last attempt didn't count",
     },
   },
+  errorMessage: {
+    text: "Check your connection and try again",
+    retry: "Try again",
+  },
   optionsEditor: {
     add: "+ Add option",
   },

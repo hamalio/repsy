@@ -46,6 +46,31 @@
     margin-top: 12px;
     border-top: 1px solid $border-color;
   }
+
+  &__empty,
+  &__error {
+    margin-top: 12px;
+  }
+
+  &__empty {
+    padding: 28px 24px;
+    text-align: center;
+    border: 1px dashed $border-color;
+    border-radius: $radius;
+  }
+
+  &__empty-title {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+  }
+
+  &__empty-text {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: $text-secondary;
+  }
 }
 
 @keyframes rise-in {
