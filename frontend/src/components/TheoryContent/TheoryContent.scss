@@ -1,0 +1,85 @@
+@use "@/assets/styles/variables.scss" as *;
+
+// Styled by tag: the elements come from Markdown, so they have no classes
+.theory-content {
+  // A long word or link breaks instead of widening the page
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid $border-color;
+
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+  }
+
+  p {
+    margin-top: 10px;
+
+    font-size: 15px;
+    line-height: 1.55;
+    color: $text-secondary;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  // English is what the page is about, so examples are the loudest text
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+
+    li {
+      padding-left: 14px;
+      border-left: 2px solid $border-color;
+
+      font-size: 17px;
+      font-weight: $font-weight-medium;
+      line-height: 1.45;
+    }
+  }
+
+  ol {
+    margin-top: 10px;
+    counter-reset: step;
+
+    li {
+      position: relative;
+      padding-left: 34px;
+      counter-increment: step;
+
+      font-size: 15px;
+      line-height: 1.45;
+
+      & + li {
+        margin-top: 12px;
+      }
+
+      &::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+
+        font-family: $font-display;
+        font-size: 14px;
+        font-weight: $font-weight-bold;
+        color: $accent;
+      }
+    }
+  }
+
+  strong {
+    font-weight: $font-weight-bold;
+    color: $accent;
+  }
+}

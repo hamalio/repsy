@@ -8,7 +8,7 @@ interface SegmentedOption<T extends string> {
 }
 
 interface SegmentedControlProps<T extends string> {
-    label: string
+    label?: string
     options: SegmentedOption<T>[]
     value: T
     onChange: (value: T) => void
@@ -21,7 +21,7 @@ const SegmentedControl = <T extends string>({
 }: SegmentedControlProps<T>) => {
     return (
         <div className={classNames("segmented-control", className)}>
-            <span className="segmented-control__label">{label}</span>
+            {label && <span className="segmented-control__label">{label}</span>}
             <div className="segmented-control__options">
                 {options.map((option) => (
                     <button

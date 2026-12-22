@@ -65,6 +65,19 @@ function AdminTopicPage() {
       </header>
 
       <section className="admin-topic__section">
+        <SectionTitle>{t("pages.admin.theory")}</SectionTitle>
+        <div className="admin-topic__options">
+          <button
+            type="button"
+            className="admin-topic__option admin-topic__option--add"
+            onClick={() => navigate(`/admin/topics/${topicId}/theory/new`)}
+          >
+            {t("pages.admin.addTheory")}
+          </button>
+        </div>
+      </section>
+
+      <section className="admin-topic__section">
         <SectionTitle>{t("pages.admin.defaultOptions")}</SectionTitle>
         <div className="admin-topic__options">
           {defaultOptions?.length ? (

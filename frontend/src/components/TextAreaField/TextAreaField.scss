@@ -1,0 +1,28 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.text-area-field {
+  &__input {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $bg-surface;
+    color: $text-primary;
+    font: inherit;
+    resize: none;
+    overflow: hidden;
+
+    &:focus {
+      outline: none;
+      border-color: $accent;
+    }
+  }
+
+  &__hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: $text-muted;
+  }
+}

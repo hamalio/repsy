@@ -1,0 +1,90 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.practice-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  width: 100%;
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+
+    font-size: 13px;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+  }
+
+  &__mark {
+    font-size: 15px;
+    color: $accent;
+  }
+
+  &__count {
+    font-family: $font-display;
+    font-size: 13px;
+    font-weight: $font-weight-bold;
+    color: $text-secondary;
+  }
+
+  &__progress {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__step {
+    flex: 1;
+    height: 4px;
+    background-color: $bg-surface-2;
+    border-radius: 2px;
+
+    &--done {
+      background-color: $accent;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  &__verdict {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+
+    &--correct {
+      color: $accent;
+    }
+
+    &--wrong {
+      color: $danger;
+    }
+  }
+
+  &__explanation {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: $text-secondary;
+  }
+}

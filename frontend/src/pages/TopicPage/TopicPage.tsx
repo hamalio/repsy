@@ -8,6 +8,7 @@ import LoadingSpinner from "@/components/LoadingSpinner/LoadingSpinner"
 import PageTitle from "@/components/PageTitle/PageTitle"
 import TopicMark from "@/components/TopicMark/TopicMark"
 import NotFound from "@/pages/NotFound/NotFound"
+import { PRACTICE } from "@/constants/practice"
 import { THEORY } from "@/constants/theory"
 import { useTopicsQuery } from "@/hooks/useTopicsQuery"
 import { getTelegramUserData } from "@/utils/telegram"
@@ -39,6 +40,7 @@ function TopicPage() {
   }
 
   const hasTheory = !!THEORY[topic.slug]
+  const hasPractice = !!PRACTICE[topic.slug]
 
   const blocks = [
     {
@@ -49,6 +51,7 @@ function TopicPage() {
     {
       title: t("pages.topic.training.title"),
       text: t("pages.topic.training.text"),
+      onClick: hasPractice ? () => navigate(`/topics/${topic.slug}/practice`) : undefined,
     },
     {
       title: t("pages.topic.check.title"),

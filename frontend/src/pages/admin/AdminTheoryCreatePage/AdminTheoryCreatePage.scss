@@ -1,0 +1,69 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.admin-theory-create {
+  width: 100%;
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+
+  &__topic {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: $text-secondary;
+  }
+
+  &__title {
+    margin-bottom: 8px;
+  }
+
+  // Stays on top while scrolling: the buttons and the preview are reachable from any place
+  &__bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -16px 10px;
+    padding: 10px 16px;
+    background-color: $bg-primary;
+  }
+
+  &__tools {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  &__tool {
+    flex: 1;
+    height: 36px;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $bg-surface;
+    color: $accent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+  }
+
+  &__field,
+  &__preview,
+  &__empty {
+    margin-bottom: 28px;
+  }
+
+  &__empty {
+    font-size: 15px;
+    color: $text-muted;
+  }
+
+  &__hint {
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: $text-muted;
+    text-align: center;
+  }
+
+  &__actions {
+    text-align: center;
+  }
+}

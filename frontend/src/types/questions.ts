@@ -9,6 +9,13 @@ export type AdminQuestion = {
   answer: string // correct option of a choice question
 }
 
+export type PracticeQuestion = {
+  template: string
+  options: string[]
+  answer: string
+  explanation: string
+}
+
 export type QuestionCount = {
   purpose: QuestionPurpose
   kind: QuestionKind

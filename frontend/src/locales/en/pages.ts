@@ -24,7 +24,14 @@ const pages = {
   },
   theory: {
     label: "Theory",
-    howToChoose: "How to choose",
+  },
+  practice: {
+    correct: "Correct",
+    wrong: "Wrong",
+    next: "Next",
+    finished: "Practice complete",
+    again: "Go again",
+    toTopic: "Back to topic",
   },
   admin: {
     title: "Admin panel",
@@ -59,6 +66,31 @@ const pages = {
     defaultOptions: "Default options",
     addDefaultOptions: "+ Add a set",
     defaultOptionsCreateHint: "New choice questions of this topic get them right away. The set cannot be changed later",
+    theory: "Theory",
+    addTheory: "+ Add theory",
+    newTheory: "New theory",
+    theoryModes: {
+      edit: "Edit",
+      preview: "Preview",
+    },
+    theoryTools: {
+      heading: "Heading",
+      example: "Example",
+      step: "Step",
+      highlight: "Highlight",
+    },
+    theoryHint: "## heading · - example · 1. step · **word** — yellow",
+    theoryPlaceholder: `An article goes before a noun and tells what it is about.
+
+## a / an — one of many
+
+- I saw **a** dog in the park.
+
+## How to choose
+
+1. Do you both know which one exactly? — the`,
+    theoryEmpty: "Nothing here yet",
+    theorySaveSoon: "Saving theory — coming soon",
     errors: {
       loadTopics: "Could not load topics",
       slugTaken: "A topic with this slug already exists",

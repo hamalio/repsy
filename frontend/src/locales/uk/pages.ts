@@ -24,7 +24,14 @@ const pages = {
   },
   theory: {
     label: "Теорія",
-    howToChoose: "Як обрати",
+  },
+  practice: {
+    correct: "Правильно",
+    wrong: "Неправильно",
+    next: "Далі",
+    finished: "Тренування завершено",
+    again: "Ще раз",
+    toTopic: "До теми",
   },
   admin: {
     title: "Адмінка",
@@ -59,6 +66,31 @@ const pages = {
     defaultOptions: "Варіанти за замовчуванням",
     addDefaultOptions: "+ Додати набір",
     defaultOptionsCreateHint: "Їх одразу отримають нові питання з вибором у цій темі. Змінити набір потім не можна",
+    theory: "Теорія",
+    addTheory: "+ Додати теорію",
+    newTheory: "Нова теорія",
+    theoryModes: {
+      edit: "Редагування",
+      preview: "Перегляд",
+    },
+    theoryTools: {
+      heading: "Заголовок",
+      example: "Приклад",
+      step: "Крок",
+      highlight: "Виділити",
+    },
+    theoryHint: "## заголовок · - приклад · 1. крок · **слово** — жовтим",
+    theoryPlaceholder: `Артикль стоїть перед іменником і підказує, про що мова.
+
+## a / an — одне з багатьох
+
+- I saw **a** dog in the park.
+
+## Як обрати
+
+1. Обидва знаєте, про що саме мова? — the`,
+    theoryEmpty: "Поки порожньо",
+    theorySaveSoon: "Збереження теорії — скоро",
     errors: {
       loadTopics: "Не вдалося завантажити теми",
       slugTaken: "Тема з таким slug уже існує",

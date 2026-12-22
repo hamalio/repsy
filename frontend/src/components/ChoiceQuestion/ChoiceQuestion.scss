@@ -1,0 +1,64 @@
+@use "@/assets/styles/variables.scss" as *;
+
+.choice-question {
+  &__sentence {
+    font-size: 20px;
+    font-weight: $font-weight-semibold;
+    line-height: 1.6;
+  }
+
+  // The gap looks like a line to write on, not like an input field
+  &__gap {
+    display: inline-block;
+    min-width: 56px;
+    padding: 0 6px;
+    border-bottom: 2px dashed $text-muted;
+
+    font-family: $font-display;
+    font-weight: $font-weight-bold;
+    text-align: center;
+
+    &--answer {
+      border-bottom-style: solid;
+      border-bottom-color: $accent;
+      color: $accent;
+    }
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  &__option {
+    padding: 12px 0;
+    background-color: $bg-surface-2;
+    border: 1.5px solid transparent;
+    border-radius: $radius-sm;
+
+    font-family: $font-display;
+    font-size: 15px;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+
+    &--answer:disabled {
+      opacity: 1;
+      border-color: $accent;
+      color: $accent;
+    }
+
+    &--wrong:disabled {
+      opacity: 1;
+      border-color: $danger;
+      color: $danger;
+    }
+  }
+}
