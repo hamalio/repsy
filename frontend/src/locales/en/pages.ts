@@ -89,6 +89,7 @@ const pages = {
 ## How to choose
 
 1. Do you both know which one exactly? — the`,
+    theoryLeaveConfirm: "Leave? The text you wrote will not be saved",
     theoryEmpty: "Nothing here yet",
     theorySaveSoon: "Saving theory — coming soon",
     errors: {

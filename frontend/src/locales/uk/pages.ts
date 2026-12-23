@@ -89,6 +89,7 @@ const pages = {
 ## Як обрати
 
 1. Обидва знаєте, про що саме мова? — the`,
+    theoryLeaveConfirm: "Вийти? Написаний текст не збережеться",
     theoryEmpty: "Поки порожньо",
     theorySaveSoon: "Збереження теорії — скоро",
     errors: {

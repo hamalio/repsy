@@ -1,5 +1,5 @@
 import "./AdminTheoryCreatePage.scss"
-import { useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import BackButton from "@/components/BackButton/BackButton"
@@ -10,7 +10,7 @@ import TextAreaField from "@/components/TextAreaField/TextAreaField"
 import TheoryContent from "@/components/TheoryContent/TheoryContent"
 import { useAdminTopicsQuery } from "@/hooks/useAdminTopicsQuery"
 import { highlight, insertExample, insertHeading, insertStep, MarkdownEdit } from "@/utils/markdownEditing"
-import { getTelegramUserData } from "@/utils/telegram"
+import { confirmAction, enableClosingConfirmation, getTelegramUserData } from "@/utils/telegram"
 
 type Mode = "edit" | "preview"
 
@@ -37,6 +37,18 @@ function AdminTheoryCreatePage() {
 
   const topic = topics?.find((topic) => topic.topic_id === topicId)
   const topicPath = `/admin/topics/${topicId}`
+  const hasText = !!markdown.trim()
+
+  // nothing is saved yet, so leaving would lose the text
+  useEffect(() => {
+    if (!hasText) return
+    return enableClosingConfirmation()
+  }, [hasText])
+
+  const goBack = useCallback(async () => {
+    if (hasText && !(await confirmAction(t("pages.admin.theoryLeaveConfirm")))) return
+    navigate(topicPath)
+  }, [hasText, navigate, t, topicPath])
 
   // applies a button's edit at the cursor, or at the end if the field is not focused
   const applyEdit = (edit: MarkdownEdit) => {
@@ -114,7 +126,7 @@ function AdminTheoryCreatePage() {
         <Button variant="accent" disabled>{t("pages.admin.create")}</Button>
       </div>
 
-      <BackButton onClick={() => navigate(topicPath)} />
+      <BackButton onClick={goBack} />
     </main>
   )
 }

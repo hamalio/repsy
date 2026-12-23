@@ -24,3 +24,25 @@ export const showBackButton = (onClick: () => void) => {
         backButton.hide()
     }
 }
+
+/**
+ * Asks to confirm an action with the native Telegram popup.
+ */
+export const confirmAction = (message: string) =>
+    new Promise<boolean>((resolve) => {
+        window.Telegram?.WebApp?.showConfirm(message, resolve)
+    })
+
+/**
+ * Makes Telegram ask before closing the Mini App.
+ * Returns a cleanup function (turns it off) for useEffect.
+ */
+export const enableClosingConfirmation = () => {
+    const webApp = window.Telegram?.WebApp
+
+    if (!webApp) return
+
+    webApp.enableClosingConfirmation()
+
+    return () => webApp.disableClosingConfirmation()
+}
