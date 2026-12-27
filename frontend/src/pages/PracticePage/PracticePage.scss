@@ -81,6 +81,27 @@
     }
   }
 
+  &__empty {
+    padding: 28px 24px;
+    text-align: center;
+    background-color: $bg-surface;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+  }
+
+  &__empty-title {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+  }
+
+  &__empty-text {
+    margin: 8px 0 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: $text-secondary;
+  }
+
   &__explanation {
     margin-top: 8px;
     font-size: 15px;

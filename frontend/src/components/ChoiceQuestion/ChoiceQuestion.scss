@@ -49,6 +49,10 @@
       opacity: 0.4;
     }
 
+    &--picked:disabled {
+      opacity: 1;
+    }
+
     &--answer:disabled {
       opacity: 1;
       border-color: $accent;

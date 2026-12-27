@@ -77,6 +77,22 @@ class QuestionResponse(BaseModel):
     answer: str  # correct option of a choice question
 
 
+class PracticeQuestionResponse(BaseModel):
+    question_id: int
+    template: str
+    options: list[OptionResponse]
+
+
+class PracticeAnswerCreate(BaseModel):
+    option_id: int
+
+
+class PracticeAnswerResponse(BaseModel):
+    is_correct: bool
+    correct_option_id: int
+    explanation: str
+
+
 class QuestionCountResponse(BaseModel):
     purpose: QuestionPurpose
     kind: QuestionKind

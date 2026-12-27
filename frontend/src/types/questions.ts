@@ -10,9 +10,14 @@ export type AdminQuestion = {
 }
 
 export type PracticeQuestion = {
+  question_id: number
   template: string
-  options: string[]
-  answer: string
+  options: QuestionOption[]
+}
+
+export type PracticeAnswer = {
+  is_correct: boolean
+  correct_option_id: number
   explanation: string
 }
 
@@ -22,7 +27,7 @@ export type QuestionCount = {
   count: number
 }
 
-export type AdminOption = {
+export type QuestionOption = {
   option_id: number
   content: string
 }

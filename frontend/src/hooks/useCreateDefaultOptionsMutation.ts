@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import axios from "axios"
-import { AdminOption } from "@/types/questions"
+import { QuestionOption } from "@/types/questions"
 import { API_BASE_URL } from "@/constants/api"
 
 export const useCreateDefaultOptionsMutation = (initData: string | undefined, topicId: number) => {
@@ -17,7 +17,7 @@ export const useCreateDefaultOptionsMutation = (initData: string | undefined, to
                     },
                 },
             )
-            return result.data as AdminOption[]
+            return result.data as QuestionOption[]
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["admin", "topics", topicId, "default-options"] })

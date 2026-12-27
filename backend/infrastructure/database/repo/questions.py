@@ -8,12 +8,53 @@ from infrastructure.database.models import (
     Question,
     QuestionKind,
     QuestionPurpose,
+    SolvedQuestion,
     TopicDefaultOptionSet,
 )
 from infrastructure.database.repo.base import BaseRepo
 
 
 class QuestionsRepo(BaseRepo):
+    async def get_choice_question(self, question_id: int):
+        stmt = (
+            select(Question, ChoiceAnswer.correct_option_id)
+            .join(ChoiceAnswer, ChoiceAnswer.question_id == Question.question_id)
+            .where(Question.question_id == question_id)
+        )
+        result = await self.session.execute(stmt)
+        return result.one_or_none()
+
+    async def get_practice_questions(self, topic_id: int, user_id: int, limit: int):
+        stmt = (
+            select(Question, Option.option_set_id)
+            .join(ChoiceAnswer, ChoiceAnswer.question_id == Question.question_id)
+            .join(Option, Option.option_id == ChoiceAnswer.correct_option_id)
+            .outerjoin(
+                SolvedQuestion,
+                (SolvedQuestion.question_id == Question.question_id)
+                & (SolvedQuestion.user_id == user_id),
+            )
+            .where(
+                Question.topic_id == topic_id,
+                Question.purpose == QuestionPurpose.PRACTICE,
+                Question.kind == QuestionKind.CHOICE,
+                Question.is_active,
+            )
+            .order_by(SolvedQuestion.question_id.is_not(None), func.random())
+            .limit(limit)
+        )
+        result = await self.session.execute(stmt)
+        return result.all()
+
+    async def get_options_by_sets(self, option_set_ids: set[int]):
+        stmt = (
+            select(Option)
+            .where(Option.option_set_id.in_(option_set_ids))
+            .order_by(Option.position)
+        )
+        result = await self.session.execute(stmt)
+        return result.scalars().all()
+
     async def get_choice_questions(self, topic_id: int, purpose: QuestionPurpose):
         stmt = (
             select(Question, Option.content)

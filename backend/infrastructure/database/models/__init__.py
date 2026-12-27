@@ -4,4 +4,5 @@ from .users import User, Language
 from .topics import Topic, TopicTranslation, TopicTheory
 from .questions import (
     Question, OptionSet, TopicDefaultOptionSet, Option, ChoiceAnswer, InputAnswer)
-from .progress import TopicProgress, SolvedQuestion
+from .topic_progress import TopicProgress
+from .solved_questions import SolvedQuestion

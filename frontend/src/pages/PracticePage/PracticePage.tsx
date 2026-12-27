@@ -1,4 +1,5 @@
 import "./PracticePage.scss"
+import axios from "axios"
 import classNames from "classnames"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
@@ -6,14 +7,15 @@ import { useTranslation } from "react-i18next"
 import BackButton from "@/components/BackButton/BackButton"
 import Button from "@/components/Button/Button"
 import ChoiceQuestion from "@/components/ChoiceQuestion/ChoiceQuestion"
+import ErrorMessage from "@/components/ErrorMessage/ErrorMessage"
+import LoadingSpinner from "@/components/LoadingSpinner/LoadingSpinner"
 import PageTitle from "@/components/PageTitle/PageTitle"
 import TopicMark from "@/components/TopicMark/TopicMark"
 import NotFound from "@/pages/NotFound/NotFound"
-import { PRACTICE } from "@/constants/practice"
+import { usePracticeQuestionsQuery } from "@/hooks/usePracticeQuestionsQuery"
+import { useAnswerQuestionMutation } from "@/hooks/useAnswerQuestionMutation"
 import { useTopicsQuery } from "@/hooks/useTopicsQuery"
 import { getTelegramUserData } from "@/utils/telegram"
-
-const ROUND_SIZE = 10
 
 function PracticePage() {
   const { slug = "" } = useParams()
@@ -21,26 +23,36 @@ function PracticePage() {
   const { t } = useTranslation()
   const { initData } = getTelegramUserData()
   const { data: topics } = useTopicsQuery(initData)
+  const { data: questions = [], isLoading, isFetching, error, refetch } = usePracticeQuestionsQuery(initData, slug)
+  const {
+    mutate: answerQuestion,
+    data: result,
+    isError: isAnswerError,
+    reset: resetAnswer,
+  } = useAnswerQuestionMutation(initData)
   const [index, setIndex] = useState(0)
-  const [picked, setPicked] = useState<string | null>(null)
-
-  const questions = (PRACTICE[slug] ?? []).slice(0, ROUND_SIZE)
-
-  if (!questions.length) {
-    return <NotFound />
-  }
+  const [picked, setPicked] = useState<number | null>(null)
 
   const topic = topics?.find((topic) => topic.slug === slug)
-  const isFinished = index === questions.length
 
   const goToTopic = () => navigate(`/topics/${slug}`)
 
-  const showNext = () => {
-    setIndex(index + 1)
-    setPicked(null)
+  if (isLoading) {
+    return <LoadingSpinner />
   }
 
-  const restart = () => setIndex(0)
+  if (axios.isAxiosError(error) && error.response?.status === 404) {
+    return <NotFound />
+  }
+
+  if (error) {
+    return (
+      <main className="practice-page">
+        <ErrorMessage title={t("pages.practice.loadError")} onRetry={() => refetch()} />
+        <BackButton onClick={goToTopic} />
+      </main>
+    )
+  }
 
   const renderEyebrow = () => (
     <p className="practice-page__eyebrow">
@@ -48,6 +60,38 @@ function PracticePage() {
       {t("pages.topic.training.title")}
     </p>
   )
+
+  if (!questions.length) {
+    return (
+      <main className="practice-page">
+        <header className="practice-page__header">
+          {renderEyebrow()}
+          <PageTitle>{topic?.title ?? slug}</PageTitle>
+        </header>
+
+        <div className="practice-page__empty">
+          <h2 className="practice-page__empty-title">{t("pages.practice.empty.title")}</h2>
+          <p className="practice-page__empty-text">{t("pages.practice.empty.text")}</p>
+          <Button variant="accent" onClick={goToTopic}>{t("pages.practice.toTopic")}</Button>
+        </div>
+
+        <BackButton onClick={goToTopic} />
+      </main>
+    )
+  }
+
+  const isFinished = index === questions.length
+
+  const showNext = () => {
+    setIndex(index + 1)
+    setPicked(null)
+    resetAnswer()
+  }
+
+  const restart = async () => {
+    await refetch()
+    setIndex(0)
+  }
 
   if (isFinished) {
     return (
@@ -58,7 +102,7 @@ function PracticePage() {
         </header>
 
         <div className="practice-page__actions">
-          <Button variant="accent" onClick={restart}>{t("pages.practice.again")}</Button>
+          <Button variant="accent" disabled={isFetching} onClick={restart}>{t("pages.practice.again")}</Button>
           <Button onClick={goToTopic}>{t("pages.practice.toTopic")}</Button>
         </div>
 
@@ -68,7 +112,14 @@ function PracticePage() {
   }
 
   const question = questions[index]
-  const isCorrect = picked === question.answer
+
+  const pick = (optionId: number) => {
+    setPicked(optionId)
+    answerQuestion(
+      { questionId: question.question_id, optionId },
+      { onError: () => setPicked(null) },
+    )
+  }
 
   return (
     <main className="practice-page">
@@ -81,7 +132,7 @@ function PracticePage() {
         <div className="practice-page__progress">
           {questions.map((item, i) => (
             <span
-              key={item.template}
+              key={item.question_id}
               className={classNames("practice-page__step", {
                 "practice-page__step--done": i < index || (i === index && picked !== null),
               })}
@@ -90,15 +141,22 @@ function PracticePage() {
         </div>
       </header>
 
-      <ChoiceQuestion question={question} picked={picked} onPick={setPicked} />
+      <ChoiceQuestion
+        question={question}
+        picked={picked}
+        correctOptionId={result?.correct_option_id ?? null}
+        onPick={pick}
+      />
 
-      {picked !== null && (
+      {isAnswerError && <p className="practice-page__explanation">{t("pages.practice.answerError")}</p>}
+
+      {result && (
         <>
           <div>
-            <p className={classNames("practice-page__verdict", isCorrect ? "practice-page__verdict--correct" : "practice-page__verdict--wrong")}>
-              {isCorrect ? t("pages.practice.correct") : t("pages.practice.wrong")}
+            <p className={classNames("practice-page__verdict", result.is_correct ? "practice-page__verdict--correct" : "practice-page__verdict--wrong")}>
+              {result.is_correct ? t("pages.practice.correct") : t("pages.practice.wrong")}
             </p>
-            <p className="practice-page__explanation">{question.explanation}</p>
+            <p className="practice-page__explanation">{result.explanation}</p>
           </div>
 
           <div className="practice-page__actions">

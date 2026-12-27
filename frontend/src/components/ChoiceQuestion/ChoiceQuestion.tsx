@@ -4,22 +4,23 @@ import "./ChoiceQuestion.scss"
 
 interface ChoiceQuestionProps {
     question: PracticeQuestion
-    picked: string | null
-    onPick: (option: string) => void
+    picked: number | null
+    correctOptionId: number | null
+    onPick: (optionId: number) => void
 }
 
 
-const ChoiceQuestion = ({ question, picked, onPick }: ChoiceQuestionProps) => {
+const ChoiceQuestion = ({ question, picked, correctOptionId, onPick }: ChoiceQuestionProps) => {
     const [before, after] = question.template.split("[[1]]")
-    const isLocked = picked !== null
-    const isWrong = isLocked && picked !== question.answer
+    const answer = question.options.find((option) => option.option_id === correctOptionId)
+    const isWrong = correctOptionId !== null && picked !== correctOptionId
 
     return (
         <div>
             <p className="choice-question__sentence">
                 {before}
-                <span className={classNames("choice-question__gap", { "choice-question__gap--answer": isLocked })}>
-                    {isLocked ? question.answer : "\u00a0"}
+                <span className={classNames("choice-question__gap", { "choice-question__gap--answer": answer })}>
+                    {answer ? answer.content : "\u00a0"}
                 </span>
                 {after}
             </p>
@@ -27,16 +28,17 @@ const ChoiceQuestion = ({ question, picked, onPick }: ChoiceQuestionProps) => {
             <div className="choice-question__options">
                 {question.options.map((option) => (
                     <button
-                        key={option}
+                        key={option.option_id}
                         type="button"
                         className={classNames("choice-question__option", {
-                            "choice-question__option--answer": isLocked && option === question.answer,
-                            "choice-question__option--wrong": isWrong && option === picked,
+                            "choice-question__option--picked": option.option_id === picked,
+                            "choice-question__option--answer": option.option_id === correctOptionId,
+                            "choice-question__option--wrong": isWrong && option.option_id === picked,
                         })}
-                        disabled={isLocked}
-                        onClick={() => onPick(option)}
+                        disabled={picked !== null}
+                        onClick={() => onPick(option.option_id)}
                     >
-                        {option}
+                        {option.content}
                     </button>
                 ))}
             </div>

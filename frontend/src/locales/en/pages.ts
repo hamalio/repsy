@@ -32,6 +32,12 @@ const pages = {
     finished: "Practice complete",
     again: "Go again",
     toTopic: "Back to topic",
+    empty: {
+      title: "No exercises yet",
+      text: "Practice for this topic is on the way. Check back a bit later.",
+    },
+    loadError: "Could not load the questions",
+    answerError: "Could not check the answer, try again",
   },
   admin: {
     title: "Admin panel",

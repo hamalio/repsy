@@ -24,14 +24,3 @@ class TopicProgress(Base):
     repetitions: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     next_review_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True))
     last_review_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True))
-
-
-class SolvedQuestion(Base):
-    # A practice question
-    __tablename__ = "solved_questions"
-
-    user_id: Mapped[int] = mapped_column(
-        BIGINT, ForeignKey("users.user_id"), primary_key=True)
-    question_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("questions.question_id", ondelete="CASCADE"),
-        primary_key=True)

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import axios from "axios"
-import { AdminOption } from "@/types/questions"
+import { QuestionOption } from "@/types/questions"
 import { API_BASE_URL } from "@/constants/api"
 
 export const useDefaultOptionsQuery = (initData: string | undefined, topicId: number) => {
@@ -12,7 +12,7 @@ export const useDefaultOptionsQuery = (initData: string | undefined, topicId: nu
                     Authorization: `Bearer ${initData}`,
                 },
             })
-            return result.data as AdminOption[]
+            return result.data as QuestionOption[]
         },
         enabled: !!initData,
     })
